@@ -2,11 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_shop/utils/routes.dart';
 
 
-class LoginPage extends StatelessWidget {
+class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
 
   @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
+  String name = "";
+  bool btnClicked = false;
+  @override
   Widget build(BuildContext context) {
+    
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
@@ -22,9 +30,9 @@ class LoginPage extends StatelessWidget {
                     fit: BoxFit.fill,
                   ),
                   const SizedBox(height: 20),
-                  const Text(
-                    "Welcome user!",
-                    style: TextStyle(
+                  Text(
+                    "Welcome $name!",
+                    style: const TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
                     ),
@@ -36,6 +44,10 @@ class LoginPage extends StatelessWidget {
                       hintText: "UserName",
                       labelText: "Enter the Username"
                     ),
+                    onChanged: (value) => {
+                      name = value,
+                      setState(() {})
+                    },
                   ),
                   const SizedBox(height: 10),
                   TextField(
@@ -46,14 +58,33 @@ class LoginPage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 20),
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(onPressed: (){
-                      Navigator.pushNamed(context, MyRoutes.HomeRoute);
-                    }, 
-                    child: Text("Login"),
-                    ),
-                  ),
+                  InkWell(
+                    
+                    onTap: () async=> {
+                      
+                      setState(()  {
+                        btnClicked = true;
+                      }),
+                      await Future.delayed(Duration(seconds: 1)),
+                      Navigator.pushNamed(context, MyRoutes.HomeRoute),
+                    },
+                    child: AnimatedContainer(
+                      alignment: AlignmentGeometry.center,
+                      duration: Duration(seconds: 1),
+                      curve: Curves.easeInOut,
+                      height: 50,
+                      width: btnClicked? 50 : 150,
+                      child:  btnClicked? Icon(Icons.done, color: Colors.white,) : Text("Login", style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 18
+                        ),
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.deepPurple,
+                        borderRadius: btnClicked? BorderRadius.all(Radius.circular(50)) : BorderRadius.all(Radius.circular(10))
+                      ),
+                      ),
+                  )
                 
                 ],
                 ),
