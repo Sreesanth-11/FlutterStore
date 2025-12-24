@@ -12,85 +12,109 @@ class LoginPage extends StatefulWidget {
 class _LoginPageState extends State<LoginPage> {
   String name = "";
   bool btnClicked = false;
+  final _formKey = GlobalKey<FormState>();
+  void toNextPage(BuildContext context) async {
+    if(_formKey.currentState!.validate()){
+      setState(()  {
+      btnClicked = true;
+      });
+      await Future.delayed(Duration(milliseconds: 500));
+      await Navigator.pushNamed(context, MyRoutes.HomeRoute);
+      setState(()  {
+      btnClicked = false;
+      });
+    }
+    
+  }
   @override
   Widget build(BuildContext context) {
     
     return Scaffold(
       body: SingleChildScrollView(
-        child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Padding(
-                padding: EdgeInsetsGeometry.symmetric(horizontal: 20),
-                child: Column(
-                  children: [
-                  Image.asset(
-                    "assets/images/login.png",
-                    height: 200,
-                    fit: BoxFit.fill,
-                  ),
-                  const SizedBox(height: 20),
-                  Text(
-                    "Welcome $name!",
-                    style: const TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
+        child: Form(
+          key: _formKey,
+          child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Padding(
+                  padding: EdgeInsetsGeometry.symmetric(horizontal: 20),
+                  child: Column(
+                    children: [
+                    Image.asset(
+                      "assets/images/login.png",
+                      height: 200,
+                      fit: BoxFit.fill,
                     ),
-                  ),
-                  const SizedBox(height: 20),
-                  TextField(
-                    obscureText: false,
-                    decoration: InputDecoration(
-                      hintText: "UserName",
-                      labelText: "Enter the Username"
+                    const SizedBox(height: 20),
+                    Text(
+                      "Welcome $name!",
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
-                    onChanged: (value) => {
-                      name = value,
-                      setState(() {})
-                    },
-                  ),
-                  const SizedBox(height: 10),
-                  TextField(
-                    obscureText: true,
-                    decoration: InputDecoration(
-                      hintText: "Password",
-                      labelText: "Enter the Password"
+                    const SizedBox(height: 20),
+                    TextFormField(
+                      obscureText: false,
+                      decoration: InputDecoration(
+                        hintText: "UserName",
+                        labelText: "Enter the Username"
+                      ),
+                      validator: (value) {
+                        if(value  == null || value.isEmpty) return "Username Must Not be Empty";
+                        else return null;
+                      },
+                      onChanged: (value) => {
+                        name = value,
+                        setState(() {})
+                      },
                     ),
-                  ),
-                  const SizedBox(height: 20),
-                  InkWell(
-                    
-                    onTap: () async=> {
-                      
-                      setState(()  {
-                        btnClicked = true;
-                      }),
-                      await Future.delayed(Duration(seconds: 1)),
-                      Navigator.pushNamed(context, MyRoutes.HomeRoute),
-                    },
-                    child: AnimatedContainer(
-                      alignment: AlignmentGeometry.center,
-                      duration: Duration(seconds: 1),
-                      curve: Curves.easeInOut,
-                      height: 50,
-                      width: btnClicked? 50 : 150,
-                      child:  btnClicked? Icon(Icons.done, color: Colors.white,) : Text("Login", style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 18
+                    const SizedBox(height: 10),
+                    TextFormField(
+                      obscureText: true,
+                      validator: (value) {
+                        if(value  == null || value.isEmpty){
+                          return "Password Must Not be Empty";
+                          
+                        };
+                        if(value.length <= 6){
+                          return "Password Length Should be grater than 6";
+                        }
+                        else return null;
+                      },
+                      decoration: InputDecoration(
+                        hintText: "Password",
+                        labelText: "Enter the Password"
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                    Material(
+                      color: Colors.deepPurple,
+                      borderRadius: btnClicked? BorderRadius.all(Radius.circular(50)) : BorderRadius.all(Radius.circular(10)),
+                      child: InkWell(
+                        
+                        onTap: () => toNextPage(context),
+                        child: AnimatedContainer(
+                          alignment: AlignmentGeometry.center,
+                          duration: Duration(milliseconds: 500),
+                          curve: Curves.easeInOut,
+                          height: 50,
+                          width: btnClicked? 50 : 150,
+                          child:  btnClicked? Icon(Icons.done, color: Colors.white,) : Text("Login", style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 18
+                            ),
+                          ),
                         ),
                       ),
-                      decoration: BoxDecoration(
-                        color: Colors.deepPurple,
-                        borderRadius: btnClicked? BorderRadius.all(Radius.circular(50)) : BorderRadius.all(Radius.circular(10))
-                      ),
-                      ),
-                  )
-                
-                ],
+                    )
+                  
+                  ],
+                  ),
                 ),
-              ),
-            ],
-          ),
+              ],
+            ),
+        ),
       )
     );
   }
