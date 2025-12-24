@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_shop/utils/routes.dart';
 
 
 class LoginPage extends StatelessWidget {
@@ -7,9 +8,8 @@ class LoginPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: Column(
+      body: SingleChildScrollView(
+        child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Padding(
@@ -19,6 +19,7 @@ class LoginPage extends StatelessWidget {
                   Image.asset(
                     "assets/images/login.png",
                     height: 200,
+                    fit: BoxFit.fill,
                   ),
                   const SizedBox(height: 20),
                   const Text(
@@ -48,7 +49,7 @@ class LoginPage extends StatelessWidget {
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(onPressed: (){
-                      print("Login Button is Clicked! ");
+                      Navigator.pushNamed(context, MyRoutes.HomeRoute);
                     }, 
                     child: Text("Login"),
                     ),
@@ -59,8 +60,7 @@ class LoginPage extends StatelessWidget {
               ),
             ],
           ),
-        ),
-      ),
+      )
     );
   }
 }
