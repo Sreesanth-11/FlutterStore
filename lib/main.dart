@@ -23,7 +23,7 @@ class AppMain extends StatelessWidget {
         primarySwatch: Colors.blue,
       ),
       themeMode: ThemeMode.light,
-      initialRoute: "/",
+      initialRoute: MyRoutes.HomeRoute,
       routes: {
         "/": (context) => LoginPage(),
         MyRoutes.LoginRoute : (context) => LoginPage(),
